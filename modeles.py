@@ -2,11 +2,11 @@ class Enfant:
     def __init__(self, prenom, age, allergies, autorisation_sortie):
         self.prenom = prenom
         self.age = age
-        self.allergies = allergies
+        self.allergies = [aliment.strip().lower() for aliment in allergies]
         self.autorisation_sortie = autorisation_sortie
 
     def est_allergique(self, aliment):
-        return aliment.lower() in self.allergies
+        return aliment.strip().lower() in self.allergies
 
 class Animateur:
     def __init__(self, prenom, diplome):
