@@ -1,12 +1,17 @@
-class Enfant:
-    def __init__(self, prenom, age, allergies, autorisation_sortie):
+class Resident:
+    def __init__(self, prenom, nom, numero_chambre):
         self.prenom = prenom
-        self.age = age
-        self.allergies = [aliment.strip().lower() for aliment in allergies]
-        self.autorisation_sortie = autorisation_sortie
+        self.nom = nom
+        self.numero_chambre = numero_chambre
 
-    def est_allergique(self, aliment):
-        return aliment.strip().lower() in self.allergies
+class Activite:
+    def __init__(self, nom, liste_participants):
+        self.nom = nom
+        self.liste_participants = liste_participants
+
+    def noter_present(self, resident):
+        if resident not in self.liste_participants:
+            self.liste_participants.append(resident)
 
 class Animateur:
     def __init__(self, prenom, diplome):
@@ -16,10 +21,24 @@ class Animateur:
     def est_diplome(self):
         return self.diplome == "BAFA"
 
-def enfants_sans_autorisation(enfants):
-    liste_enfants_sans_autorisation = []
-    for enfant in enfants:
-        if not enfant.autorisation_sortie:
-            liste_enfants_sans_autorisation.append(enfant.prenom)
 
-    return liste_enfants_sans_autorisation
+def nombre_participations(resident, activites):
+    compteur = 0
+    for activite in activites:
+        if resident in activite.liste_participants:
+            compteur += 1
+    return compteur
+
+def residents_isoles(residents, activites):
+    residents_actifs = []
+    isoles = []
+    for activite in activites:
+        for resident in activite.liste_participants:
+            if resident not in residents_actifs:
+                residents_actifs.append(resident)
+
+    for resident in residents:
+        if resident not in residents_actifs:
+            isoles.append(resident)
+
+    return isoles
